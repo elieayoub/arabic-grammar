@@ -1,0 +1,19 @@
+/* Global styles for Arabic Grammar Checker */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+[dir="rtl"] {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+}

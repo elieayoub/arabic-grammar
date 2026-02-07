@@ -1,0 +1,6 @@
+@ArabicGrammarApi_HostAddress = http://localhost:5236
+
+GET {{ArabicGrammarApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

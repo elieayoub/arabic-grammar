@@ -1,0 +1,365 @@
+<div class="grammar-checker-container">
+  <!-- Header -->
+  <header class="header">
+    <h1 class="title">
+      <span class="title-arabic">مُدَقِّق القَواعِد العَرَبِيَّة</span>
+      <span class="title-english">Arabic Grammar Checker</span>
+    </h1>
+    <p class="subtitle">تحقق من صحة النصوص العربية مع شرح القواعد والحركات</p>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab() === 'checker'"
+      (click)="setActiveTab('checker')">
+      <span class="tab-icon">✍️</span>
+      <span class="tab-text">التدقيق | Checker</span>
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab() === 'harakat'"
+      (click)="setActiveTab('harakat')">
+      <span class="tab-icon">🔤</span>
+      <span class="tab-text">الحركات | Harakat</span>
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="activeTab() === 'rules'"
+      (click)="setActiveTab('rules')">
+      <span class="tab-icon">📚</span>
+      <span class="tab-text">القواعد | Rules</span>
+    </button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Grammar Checker Tab -->
+    @if (activeTab() === 'checker') {
+      <section class="checker-section">
+        <!-- Input Area -->
+        <div class="input-area">
+          <label for="arabic-input" class="input-label">
+            أدخل النص العربي | Enter Arabic Text
+          </label>
+          <textarea
+            id="arabic-input"
+            class="arabic-input"
+            [ngModel]="inputText()"
+            (ngModelChange)="inputText.set($event)"
+            placeholder="اكتب النص العربي هنا... | Type Arabic text here..."
+            dir="rtl"
+            rows="6"
+          ></textarea>
+          
+          <!-- Quick Harakat Buttons -->
+          <div class="harakat-quick-insert">
+            <span class="quick-label">إضافة حركة:</span>
+            @for (haraka of harakatList(); track haraka.character) {
+              <button 
+                class="haraka-btn" 
+                (click)="insertHaraka(haraka.character)"
+                [title]="haraka.nameArabic + ' - ' + haraka.name">
+                {{ haraka.character }}
+              </button>
+            }
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button 
+              class="btn btn-primary" 
+              (click)="checkGrammar()"
+              [disabled]="isLoading()">
+              @if (isLoading()) {
+                <span class="spinner"></span>
+                جاري التحقق...
+              } @else {
+                تحقق من القواعد | Check Grammar
+              }
+            </button>
+            <button class="btn btn-secondary" (click)="clearText()">
+              مسح | Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        @if (errorMessage()) {
+          <div class="error-message">
+            <span class="error-icon">⚠️</span>
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- Results Area -->
+        @if (result()) {
+          <div class="results-area">
+            <!-- Status Banner -->
+            <div class="status-banner" [class.success]="result()!.isCorrect" [class.error]="!result()!.isCorrect">
+              @if (result()!.isCorrect) {
+                <span class="status-icon">✅</span>
+                <span class="status-text">النص صحيح نحوياً | Text is grammatically correct</span>
+              } @else {
+                <span class="status-icon">❌</span>
+                <span class="status-text">تم العثور على {{ result()!.issues.length }} مشكلة | Found {{ result()!.issues.length }} issue(s)</span>
+              }
+            </div>
+
+            <!-- Corrected Text Section - Only show if there are corrections -->
+            @if (result()!.corrections && result()!.corrections.length > 0) {
+            <div class="corrected-text-section">
+              <h3 class="section-title">
+                <span class="section-icon">✨</span>
+                النص المُصحَّح مع الحركات | Corrected Text with Harakat
+              </h3>
+              
+              <div class="text-comparison">
+                <!-- Original Text -->
+                <div class="text-box original">
+                  <div class="text-box-header">
+                    <span class="text-box-icon">📝</span>
+                    <span class="text-box-title">النص الأصلي | Original Text</span>
+                  </div>
+                  <div class="text-box-content" dir="rtl">
+                    {{ result()!.originalText }}
+                  </div>
+                </div>
+
+                <!-- Arrow -->
+                <div class="comparison-arrow">
+                  <span>➡️</span>
+                </div>
+
+                <!-- Corrected Text with Harakat -->
+                <div class="text-box corrected">
+                  <div class="text-box-header">
+                    <span class="text-box-icon">✅</span>
+                    <span class="text-box-title">النص المُصحَّح مع الحركات | Corrected with Harakat</span>
+                    <button class="copy-button" (click)="copyToClipboard(result()!.textWithHarakat)" title="Copy to clipboard">
+                      <span class="copy-icon">📋</span>
+                      <span class="copy-text">نسخ | Copy</span>
+                    </button>
+                  </div>
+                  <div class="text-box-content" dir="rtl">
+                    {{ result()!.textWithHarakat }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corrections Details -->
+              @if (result()!.corrections && result()!.corrections.length > 0) {
+                <div class="corrections-details">
+                  <h4 class="corrections-title">
+                    <span class="corrections-icon">🔄</span>
+                    التصحيحات المُطبَّقة | Applied Corrections ({{ result()!.corrections.length }})
+                  </h4>
+                  <div class="corrections-list">
+                    @for (correction of result()!.corrections; track $index) {
+                      <div class="correction-card">
+                        <div class="correction-words">
+                          <span class="original-word" dir="rtl">{{ correction.originalWord }}</span>
+                          <span class="correction-arrow">→</span>
+                          <span class="corrected-word" dir="rtl">{{ correction.correctedWord }}</span>
+                        </div>
+                        <div class="correction-explanation">
+                          <p class="explanation-arabic" dir="rtl">{{ correction.explanationArabic }}</p>
+                          <p class="explanation-english">{{ correction.explanation }}</p>
+                        </div>
+                        <span class="correction-type-badge" [attr.data-type]="correction.correctionType">
+                          {{ getCorrectionTypeLabel(correction.correctionType) }}
+                        </span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+            }
+
+            <!-- Issues List -->
+            @if (result()!.issues.length > 0) {
+              <div class="issues-section">
+                <h3 class="section-title">
+                  <span class="section-icon">🔍</span>
+                  المشاكل المكتشفة | Issues Found
+                </h3>
+                <div class="issues-list">
+                  @for (issue of result()!.issues; track $index) {
+                    <div class="issue-card">
+                      <div class="issue-header">
+                        <span class="issue-icon">{{ getIssueIcon(issue.issueType) }}</span>
+                        <span class="issue-word" dir="rtl">{{ issue.word }}</span>
+                        <span class="issue-type">{{ issue.issueType }}</span>
+                      </div>
+                      <div class="issue-body">
+                        <p class="issue-desc-arabic" dir="rtl">{{ issue.descriptionArabic }}</p>
+                        <p class="issue-desc-english">{{ issue.description }}</p>
+                        <div class="issue-suggestion">
+                          <span class="suggestion-label">💡 اقتراح | Suggestion:</span>
+                          <span class="suggestion-text">{{ issue.suggestion }}</span>
+                        </div>
+                        <div class="issue-rule">
+                          <span class="rule-label">📖 القاعدة | Rule:</span>
+                          <span class="rule-text">{{ issue.ruleNameArabic }} - {{ issue.ruleName }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- Applied Rules -->
+            <div class="rules-section">
+              <h3 class="section-title">
+                <span class="section-icon">📋</span>
+                القواعد المُطبَّقة | Applied Rules
+              </h3>
+              
+              <!-- Passed Rules -->
+              @if (passedRules().length > 0) {
+                <div class="rules-group passed">
+                  <h4 class="group-title">
+                    <span class="group-icon">✅</span>
+                    قواعد ناجحة | Passed Rules ({{ passedRules().length }})
+                  </h4>
+                  <div class="rules-list">
+                    @for (rule of passedRules(); track $index) {
+                      <div class="rule-card passed">
+                        <div class="rule-header">
+                          <span class="category-icon">{{ getCategoryIcon(rule.category) }}</span>
+                          <span class="rule-category">{{ rule.category }}</span>
+                        </div>
+                        <div class="rule-body">
+                          <p class="rule-name-arabic" dir="rtl">{{ rule.ruleNameArabic }}</p>
+                          <p class="rule-name-english">{{ rule.ruleName }}</p>
+                          <p class="rule-desc-arabic" dir="rtl">{{ rule.descriptionArabic }}</p>
+                          <p class="rule-desc-english">{{ rule.description }}</p>
+                          <p class="rule-details">{{ rule.details }}</p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
+              <!-- Failed Rules -->
+              @if (failedRules().length > 0) {
+                <div class="rules-group failed">
+                  <h4 class="group-title">
+                    <span class="group-icon">❌</span>
+                    قواعد فاشلة | Failed Rules ({{ failedRules().length }})
+                  </h4>
+                  <div class="rules-list">
+                    @for (rule of failedRules(); track $index) {
+                      <div class="rule-card failed">
+                        <div class="rule-header">
+                          <span class="category-icon">{{ getCategoryIcon(rule.category) }}</span>
+                          <span class="rule-category">{{ rule.category }}</span>
+                        </div>
+                        <div class="rule-body">
+                          <p class="rule-name-arabic" dir="rtl">{{ rule.ruleNameArabic }}</p>
+                          <p class="rule-name-english">{{ rule.ruleName }}</p>
+                          <p class="rule-desc-arabic" dir="rtl">{{ rule.descriptionArabic }}</p>
+                          <p class="rule-desc-english">{{ rule.description }}</p>
+                          <p class="rule-details">{{ rule.details }}</p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- Harakat Tab -->
+    @if (activeTab() === 'harakat') {
+      <section class="harakat-section">
+        <div class="section-intro">
+          <h2 class="intro-title">الحَرَكات في اللغة العربية | Arabic Vowel Marks (Harakat)</h2>
+          <p class="intro-text" dir="rtl">
+            الحركات هي علامات توضع على الحروف لتحديد طريقة نطقها. اللغة العربية تتكون من حروف ساكنة، 
+            والحركات هي التي تعطيها الأصوات المتحركة.
+          </p>
+          <p class="intro-text">
+            Harakat are diacritical marks placed on Arabic letters to indicate pronunciation. 
+            Arabic consists of consonants, and harakat provide the vowel sounds.
+          </p>
+        </div>
+
+        <div class="harakat-grid">
+          @for (haraka of harakatList(); track haraka.character) {
+            <div class="haraka-card">
+              <div class="haraka-display">
+                <span class="haraka-letter">ب</span>
+                <span class="haraka-mark">{{ haraka.character }}</span>
+              </div>
+              <div class="haraka-info">
+                <h3 class="haraka-name-arabic" dir="rtl">{{ haraka.nameArabic }}</h3>
+                <h4 class="haraka-name-english">{{ haraka.name }}</h4>
+                <p class="haraka-desc-arabic" dir="rtl">{{ haraka.descriptionArabic }}</p>
+                <p class="haraka-desc-english">{{ haraka.description }}</p>
+                @if (haraka.sound) {
+                  <div class="haraka-sound">
+                    <span class="sound-label">الصوت | Sound:</span>
+                    <span class="sound-value">{{ haraka.sound }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Rules Tab -->
+    @if (activeTab() === 'rules') {
+      <section class="rules-reference-section">
+        <div class="section-intro">
+          <h2 class="intro-title">قواعد النحو العربي | Arabic Grammar Rules</h2>
+          <p class="intro-text" dir="rtl">
+            مرجع شامل لقواعد النحو العربي التي يتحقق منها التطبيق.
+          </p>
+          <p class="intro-text">
+            A comprehensive reference of Arabic grammar rules checked by this application.
+          </p>
+        </div>
+
+        @if (grammarRules()) {
+          <div class="rules-categories">
+            @for (category of grammarRules()!.categories; track category.name) {
+              <div class="category-card">
+                <div class="category-header">
+                  <h3 class="category-name">{{ category.name }}</h3>
+                  <p class="category-name-arabic" dir="rtl">{{ category.nameArabic }}</p>
+                </div>
+                <div class="category-body">
+                  <p class="category-desc-arabic" dir="rtl">{{ category.descriptionArabic }}</p>
+                  <p class="category-desc-english">{{ category.description }}</p>
+                  <ul class="category-rules">
+                    @for (rule of category.rules; track rule.rule) {
+                      <li class="rule-item">
+                        <span class="rule-arabic" dir="rtl">{{ rule.ruleArabic }}</span>
+                        <span class="rule-english">{{ rule.rule }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>مُدَقِّق القَواعِد العَرَبِيَّة | Arabic Grammar Checker</p>
+  </footer>
+</div>

@@ -1,0 +1,1040 @@
+// Variables
+$primary-color: #1a5f7a;
+$primary-light: #57c5b6;
+$primary-dark: #002b5b;
+$success-color: #10b981;
+$error-color: #ef4444;
+$warning-color: #f59e0b;
+$bg-color: #f8fafc;
+$card-bg: #ffffff;
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+$shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+// Mixins
+@mixin card {
+  background: $card-bg;
+  border-radius: 12px;
+  box-shadow: $shadow;
+  border: 1px solid $border-color;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Base Styles
+.grammar-checker-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $bg-color 0%, #e0f2fe 100%);
+  font-family: 'Segoe UI', 'Amiri', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+// Header
+.header {
+  background: linear-gradient(135deg, $primary-dark 0%, $primary-color 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+
+  .title {
+    margin: 0 0 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .title-arabic {
+      font-size: 2.5rem;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .title-english {
+      font-size: 1.5rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.8;
+    direction: rtl;
+  }
+}
+
+// Navigation Tabs
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: $card-bg;
+  box-shadow: $shadow;
+  flex-wrap: wrap;
+
+  .tab-btn {
+    @include flex-center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid $border-color;
+    border-radius: 8px;
+    background: $card-bg;
+    color: $text-primary;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $primary-color;
+      background: rgba($primary-color, 0.05);
+    }
+
+    &.active {
+      border-color: $primary-color;
+      background: $primary-color;
+      color: white;
+    }
+
+    .tab-icon {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// Checker Section
+.checker-section {
+  .input-area {
+    @include card;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    .input-label {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: 0.75rem;
+      direction: rtl;
+    }
+
+    .arabic-input {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.25rem;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      border: 2px solid $border-color;
+      border-radius: 8px;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      line-height: 2;
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+      }
+
+      &::placeholder {
+        color: $text-secondary;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .harakat-quick-insert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+
+    .quick-label {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      direction: rtl;
+    }
+
+    .haraka-btn {
+      @include flex-center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid $border-color;
+      border-radius: 8px;
+      background: $bg-color;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $primary-light;
+        border-color: $primary-color;
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    .btn {
+      padding: 0.875rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      @include flex-center;
+      gap: 0.5rem;
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+      color: white;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: $shadow-lg;
+      }
+    }
+
+    .btn-secondary {
+      background: $bg-color;
+      color: $text-primary;
+      border: 2px solid $border-color;
+
+      &:hover {
+        background: $border-color;
+      }
+    }
+  }
+}
+
+// Spinner
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Error Message
+.error-message {
+  @include card;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba($error-color, 0.1);
+  border-color: $error-color;
+  color: $error-color;
+  @include flex-center;
+  gap: 0.75rem;
+
+  .error-icon {
+    font-size: 1.5rem;
+  }
+}
+
+// Results Area
+.results-area {
+  .status-banner {
+    @include card;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    @include flex-center;
+    gap: 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+
+    &.success {
+      background: rgba($success-color, 0.1);
+      border-color: $success-color;
+      color: darken($success-color, 10%);
+    }
+
+    &.error {
+      background: rgba($error-color, 0.1);
+      border-color: $error-color;
+      color: $error-color;
+    }
+
+    .status-icon {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Section Styles
+.section-title {
+  @include flex-center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  color: $text-primary;
+  margin: 0 0 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid $border-color;
+
+  .section-icon {
+    font-size: 1.5rem;
+  }
+}
+
+// Issues Section
+.issues-section {
+  @include card;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .issues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .issue-card {
+    background: rgba($error-color, 0.05);
+    border: 1px solid rgba($error-color, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+
+    .issue-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba($error-color, 0.1);
+      border-bottom: 1px solid rgba($error-color, 0.2);
+
+      .issue-icon {
+        font-size: 1.25rem;
+      }
+
+      .issue-word {
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-family: 'Amiri', serif;
+        color: $error-color;
+      }
+
+      .issue-type {
+        margin-left: auto;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        background: $error-color;
+        color: white;
+        border-radius: 4px;
+      }
+    }
+
+    .issue-body {
+      padding: 1rem;
+
+      .issue-desc-arabic {
+        font-size: 1rem;
+        color: $text-primary;
+        margin: 0 0 0.5rem;
+        font-family: 'Amiri', serif;
+      }
+
+      .issue-desc-english {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0 0 1rem;
+      }
+
+      .issue-suggestion,
+      .issue-rule {
+        display: flex;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        margin-top: 0.5rem;
+
+        .suggestion-label,
+        .rule-label {
+          font-weight: 600;
+          color: $text-secondary;
+        }
+      }
+    }
+  }
+}
+
+// Rules Section
+.rules-section {
+  @include card;
+  padding: 1.5rem;
+
+  .rules-group {
+    margin-bottom: 1.5rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-title {
+      @include flex-center;
+      justify-content: flex-start;
+      gap: 0.5rem;
+      font-size: 1rem;
+      margin: 0 0 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+
+      .group-icon {
+        font-size: 1.25rem;
+      }
+    }
+
+    &.passed .group-title {
+      background: rgba($success-color, 0.1);
+      color: darken($success-color, 10%);
+    }
+
+    &.failed .group-title {
+      background: rgba($error-color, 0.1);
+      color: $error-color;
+    }
+  }
+
+  .rules-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .rule-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid $border-color;
+
+    &.passed {
+      border-color: rgba($success-color, 0.3);
+    }
+
+    &.failed {
+      border-color: rgba($error-color, 0.3);
+    }
+
+    .rule-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: $bg-color;
+      border-bottom: 1px solid $border-color;
+
+      .category-icon {
+        font-size: 1.25rem;
+      }
+
+      .rule-category {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $text-secondary;
+        text-transform: uppercase;
+      }
+    }
+
+    .rule-body {
+      padding: 1rem;
+
+      .rule-name-arabic {
+        font-size: 1rem;
+        font-weight: 700;
+        color: $text-primary;
+        margin: 0 0 0.25rem;
+        font-family: 'Amiri', serif;
+      }
+
+      .rule-name-english {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $primary-color;
+        margin: 0 0 0.75rem;
+      }
+
+      .rule-desc-arabic {
+        font-size: 0.875rem;
+        color: $text-primary;
+        margin: 0 0 0.25rem;
+        font-family: 'Amiri', serif;
+      }
+
+      .rule-desc-english {
+        font-size: 0.8rem;
+        color: $text-secondary;
+        margin: 0 0 0.5rem;
+      }
+
+      .rule-details {
+        font-size: 0.8rem;
+        color: $text-secondary;
+        margin: 0;
+        padding-top: 0.5rem;
+        border-top: 1px dashed $border-color;
+        font-style: italic;
+      }
+    }
+  }
+}
+
+// Harakat Section
+.harakat-section {
+  .section-intro {
+    @include card;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+
+    .intro-title {
+      font-size: 1.5rem;
+      color: $primary-dark;
+      margin: 0 0 1rem;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      color: $text-secondary;
+      margin: 0 0 0.5rem;
+      line-height: 1.8;
+
+      &[dir="rtl"] {
+        font-family: 'Amiri', serif;
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .harakat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .haraka-card {
+    @include card;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+
+    .haraka-display {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+
+      .haraka-letter {
+        font-size: 4rem;
+        font-family: 'Amiri', serif;
+        color: $primary-dark;
+      }
+
+      .haraka-mark {
+        position: absolute;
+        top: -0.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2rem;
+        color: $primary-color;
+      }
+    }
+
+    .haraka-info {
+      .haraka-name-arabic {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $text-primary;
+        margin: 0 0 0.25rem;
+        font-family: 'Amiri', serif;
+      }
+
+      .haraka-name-english {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $primary-color;
+        margin: 0 0 0.75rem;
+      }
+
+      .haraka-desc-arabic {
+        font-size: 0.9rem;
+        color: $text-primary;
+        margin: 0 0 0.25rem;
+        font-family: 'Amiri', serif;
+        line-height: 1.6;
+      }
+
+      .haraka-desc-english {
+        font-size: 0.8rem;
+        color: $text-secondary;
+        margin: 0 0 0.75rem;
+      }
+
+      .haraka-sound {
+        display: inline-flex;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba($primary-light, 0.2);
+        border-radius: 20px;
+        font-size: 0.875rem;
+
+        .sound-label {
+          color: $text-secondary;
+        }
+
+        .sound-value {
+          font-weight: 700;
+          color: $primary-dark;
+        }
+      }
+    }
+  }
+}
+
+// Rules Reference Section
+.rules-reference-section {
+  .section-intro {
+    @include card;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+
+    .intro-title {
+      font-size: 1.5rem;
+      color: $primary-dark;
+      margin: 0 0 1rem;
+    }
+
+    .intro-text {
+      font-size: 1rem;
+      color: $text-secondary;
+      margin: 0 0 0.5rem;
+      line-height: 1.8;
+
+      &[dir="rtl"] {
+        font-family: 'Amiri', serif;
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .rules-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .category-card {
+    @include card;
+    overflow: hidden;
+
+    .category-header {
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+      color: white;
+
+      .category-name {
+        font-size: 1.125rem;
+        margin: 0 0 0.25rem;
+      }
+
+      .category-name-arabic {
+        font-size: 1.25rem;
+        margin: 0;
+        font-family: 'Amiri', serif;
+        opacity: 0.9;
+      }
+    }
+
+    .category-body {
+      padding: 1.5rem;
+
+      .category-desc-arabic {
+        font-size: 1rem;
+        color: $text-primary;
+        margin: 0 0 0.5rem;
+        font-family: 'Amiri', serif;
+        line-height: 1.8;
+      }
+
+      .category-desc-english {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin: 0 0 1rem;
+      }
+
+      .category-rules {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        .rule-item {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+          padding: 0.75rem;
+          border-bottom: 1px solid $border-color;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &:hover {
+            background: $bg-color;
+          }
+
+          .rule-arabic {
+            font-size: 1rem;
+            color: $text-primary;
+            font-family: 'Amiri', serif;
+          }
+
+          .rule-english {
+            font-size: 0.875rem;
+            color: $text-secondary;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Footer
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: $primary-dark;
+  color: white;
+  margin-top: 2rem;
+
+  p {
+    margin: 0;
+    opacity: 0.8;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .header {
+    padding: 1.5rem 1rem;
+
+    .title {
+      .title-arabic {
+        font-size: 1.75rem;
+      }
+
+      .title-english {
+        font-size: 1.125rem;
+      }
+    }
+  }
+
+  .tabs {
+    gap: 0.5rem;
+
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+
+      .tab-text {
+        display: none;
+      }
+
+      .tab-icon {
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  .main-content {
+    padding: 1rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .rules-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .harakat-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .text-comparison {
+    flex-direction: column !important;
+  }
+
+  .comparison-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+// Corrected Text Section
+.corrected-text-section {
+  @include card;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, rgba($primary-light, 0.1) 0%, rgba($primary-color, 0.05) 100%);
+  border-color: $primary-light;
+
+  .section-title {
+    @include flex-center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    color: $primary-dark;
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba($primary-color, 0.2);
+
+    .section-icon {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.text-comparison {
+  display: flex;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+
+  .text-box {
+    flex: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid $border-color;
+    background: $card-bg;
+
+    &.original {
+      border-color: rgba($text-secondary, 0.3);
+
+      .text-box-header {
+        background: rgba($text-secondary, 0.1);
+      }
+    }
+
+    &.corrected {
+      border-color: rgba($success-color, 0.4);
+
+      .text-box-header {
+        background: rgba($success-color, 0.1);
+      }
+
+      .text-box-content {
+        color: $success-color;
+        font-weight: 600;
+      }
+    }
+
+    .text-box-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid $border-color;
+
+      .text-box-icon {
+        font-size: 1.25rem;
+      }
+
+      .text-box-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $text-secondary;
+        flex: 1;
+      }
+
+      .copy-button {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.4rem 0.75rem;
+        border: 1px solid $success-color;
+        border-radius: 6px;
+        background: rgba($success-color, 0.1);
+        color: $success-color;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: $success-color;
+          color: white;
+        }
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        .copy-icon {
+          font-size: 1rem;
+        }
+
+        .copy-text {
+          font-weight: 500;
+        }
+      }
+    }
+
+    .text-box-content {
+      padding: 1.25rem;
+      font-size: 1.5rem;
+      font-family: 'Amiri', serif;
+      line-height: 2;
+      min-height: 80px;
+      color: $text-primary;
+    }
+  }
+
+  .comparison-arrow {
+    @include flex-center;
+    font-size: 2rem;
+    color: $primary-color;
+    flex-shrink: 0;
+  }
+}
+
+.corrections-details {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed rgba($primary-color, 0.2);
+
+  .corrections-title {
+    @include flex-center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: $text-primary;
+    margin: 0 0 1rem;
+
+    .corrections-icon {
+      font-size: 1.25rem;
+    }
+  }
+
+  .corrections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .correction-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: $card-bg;
+    border-radius: 8px;
+    border: 1px solid $border-color;
+
+    .correction-words {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Amiri', serif;
+
+      .original-word {
+        font-size: 1.25rem;
+        color: $text-secondary;
+        text-decoration: line-through;
+        text-decoration-color: $error-color;
+      }
+
+      .correction-arrow {
+        color: $primary-color;
+        font-weight: bold;
+      }
+
+      .corrected-word {
+        font-size: 1.25rem;
+        color: $success-color;
+        font-weight: 700;
+      }
+    }
+
+    .correction-explanation {
+      flex: 1;
+      min-width: 200px;
+
+      .explanation-arabic {
+        font-size: 0.9rem;
+        color: $text-primary;
+        margin: 0 0 0.25rem;
+        font-family: 'Amiri', serif;
+      }
+
+      .explanation-english {
+        font-size: 0.8rem;
+        color: $text-secondary;
+        margin: 0;
+      }
+    }
+
+    .correction-type-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba($primary-color, 0.1);
+      color: $primary-color;
+
+      &[data-type="HarakatAdded"] {
+        background: rgba($primary-light, 0.2);
+        color: $primary-dark;
+      }
+
+      &[data-type="ShaddaAdded"] {
+        background: rgba($warning-color, 0.2);
+        color: darken($warning-color, 15%);
+      }
+
+      &[data-type="GrammarCorrection"] {
+        background: rgba($success-color, 0.2);
+        color: darken($success-color, 10%);
+      }
+
+      &[data-type="ConsecutiveHarakatFixed"] {
+        background: rgba($error-color, 0.15);
+        color: darken($error-color, 10%);
+      }
+    }
+  }
+}
